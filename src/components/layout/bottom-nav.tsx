@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -19,8 +20,32 @@ const tabs = [
   { label: "More", href: "/settings", icon: MoreHorizontal },
 ];
 
+function useKeyboardOpen() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+
+    function onResize() {
+      // When the keyboard opens, the visual viewport height shrinks
+      // significantly compared to the window height.
+      const heightDiff = window.innerHeight - viewport!.height;
+      setIsOpen(heightDiff > 150);
+    }
+
+    viewport.addEventListener("resize", onResize);
+    return () => viewport.removeEventListener("resize", onResize);
+  }, []);
+
+  return isOpen;
+}
+
 export function BottomNav() {
   const pathname = usePathname();
+  const keyboardOpen = useKeyboardOpen();
+
+  if (keyboardOpen) return null;
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-40 flex md:hidden border-t border-amber-100 bg-white/95 backdrop-blur-sm safe-bottom">

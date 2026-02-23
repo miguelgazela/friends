@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -74,11 +75,12 @@ export function FriendForm({
     },
   });
 
-  const interests = watch("interests");
-  const interestsString = (interests ?? []).join(", ");
+  const [interestsText, setInterestsText] = useState(
+    (defaultValues?.interests ?? []).join(", ")
+  );
   const relationshipType = watch("relationship_type");
 
-  function handleInterestsChange(value: string) {
+  function syncInterests(value: string) {
     const arr = value
       .split(",")
       .map((s) => s.trim())
@@ -407,8 +409,9 @@ export function FriendForm({
             <Input
               id="interests"
               placeholder="hiking, photography, cooking (comma-separated)"
-              value={interestsString}
-              onChange={(e) => handleInterestsChange(e.target.value)}
+              value={interestsText}
+              onChange={(e) => setInterestsText(e.target.value)}
+              onBlur={(e) => syncInterests(e.target.value)}
             />
             <p className="text-xs text-muted-foreground">
               Separate interests with commas
@@ -421,20 +424,24 @@ export function FriendForm({
           </div>
           <div className="space-y-2">
             <Label htmlFor="desired_contact_frequency_days">
-              Contact Frequency (days)
+              {relationshipType === "partner"
+                ? "Special Occasion Frequency (days)"
+                : "Contact Frequency (days)"}
             </Label>
             <Input
               id="desired_contact_frequency_days"
               type="number"
               min={1}
               max={365}
-              placeholder="30"
+              placeholder={relationshipType === "partner" ? "90" : "30"}
               {...register("desired_contact_frequency_days", {
                 valueAsNumber: true,
               })}
             />
             <p className="text-xs text-muted-foreground">
-              How often you want to stay in touch (1-365 days)
+              {relationshipType === "partner"
+                ? "How often you want to plan something special together (1-365 days)"
+                : "How often you want to stay in touch (1-365 days)"}
             </p>
             {errors.desired_contact_frequency_days && (
               <p className="text-sm text-destructive">

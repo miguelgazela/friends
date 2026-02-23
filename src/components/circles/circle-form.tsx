@@ -25,6 +25,8 @@ export function CircleForm({
   const {
     register,
     handleSubmit,
+    setValue,
+    watch,
     formState: { errors },
   } = useForm<CircleFormData>({
     resolver: zodResolver(circleSchema) as Resolver<CircleFormData>,
@@ -34,6 +36,8 @@ export function CircleForm({
       description: defaultValues?.description ?? "",
     },
   });
+
+  const colorValue = watch("color");
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -58,7 +62,8 @@ export function CircleForm({
             id="circle-color"
             type="color"
             className="h-10 w-14 cursor-pointer rounded-md border border-input bg-background p-1"
-            {...register("color")}
+            value={colorValue || "#f59e0b"}
+            onChange={(e) => setValue("color", e.target.value)}
           />
           <Input
             placeholder="#f59e0b"
@@ -72,7 +77,7 @@ export function CircleForm({
         <Label htmlFor="circle-description">Description</Label>
         <Textarea
           id="circle-description"
-          placeholder="What connects these friends?"
+          placeholder="What connects these people?"
           className="min-h-[60px]"
           {...register("description")}
         />
