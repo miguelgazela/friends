@@ -17,6 +17,8 @@ import {
   Share2,
   Activity,
   MoreHorizontal,
+  Heart,
+  Home,
 } from "lucide-react";
 import { getDashboardData } from "@/lib/queries/dashboard";
 import { getDriftLabel } from "@/lib/utils/drift";
@@ -43,6 +45,8 @@ const interactionIconMap: Record<
   text: MessageSquare,
   social_media: Share2,
   activity: Activity,
+  date_night: Heart,
+  family_gathering: Home,
   other: MoreHorizontal,
 };
 
@@ -75,6 +79,7 @@ export default async function DashboardPage() {
 
   const {
     upcomingBirthdays,
+    upcomingAnniversaries,
     driftingFriends,
     recentInteractions,
     openThreads,
@@ -90,7 +95,7 @@ export default async function DashboardPage() {
           <h1 className="text-2xl font-bold text-foreground">Dashboard</h1>
           <p className="text-sm text-muted-foreground mt-1">
             {getGreeting()}! Here&apos;s what&apos;s happening with your
-            friendships.
+            relationships.
           </p>
         </div>
         <div className="flex gap-2">
@@ -106,7 +111,7 @@ export default async function DashboardPage() {
           <Button asChild variant="outline">
             <Link href="/friends/new">
               <UserPlus className="mr-2 h-4 w-4" />
-              Add Friend
+              Add Person
             </Link>
           </Button>
         </div>
@@ -124,7 +129,7 @@ export default async function DashboardPage() {
                 {friendCount}
               </p>
               <p className="text-xs text-muted-foreground">
-                Total Friends
+                My People
               </p>
             </div>
           </CardContent>
@@ -155,7 +160,7 @@ export default async function DashboardPage() {
               <Cake className="h-5 w-5 text-amber-600" />
               <CardTitle className="text-lg">Upcoming Birthdays</CardTitle>
             </div>
-            <CardDescription>Friends with birthdays in the next 30 days</CardDescription>
+            <CardDescription>Birthdays in the next 30 days</CardDescription>
           </CardHeader>
           <CardContent>
             {upcomingBirthdays.length > 0 ? (
@@ -204,16 +209,72 @@ export default async function DashboardPage() {
           </CardContent>
         </Card>
 
-        {/* Friends to Catch Up With */}
+        {/* Upcoming Anniversaries */}
+        <Card>
+          <CardHeader className="pb-3">
+            <div className="flex items-center gap-2">
+              <Heart className="h-5 w-5 text-rose-500" />
+              <CardTitle className="text-lg">Upcoming Anniversaries</CardTitle>
+            </div>
+            <CardDescription>Partner anniversaries in the next 30 days</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {upcomingAnniversaries.length > 0 ? (
+              <div className="space-y-3">
+                {upcomingAnniversaries.map((friend) => (
+                  <Link
+                    key={friend.id}
+                    href={`/friends/${friend.id}`}
+                    className="flex items-center gap-3 p-2 rounded-lg hover:bg-rose-50 transition-colors"
+                  >
+                    <FriendAvatar
+                      firstName={friend.first_name}
+                      lastName={friend.last_name || ""}
+                      avatarUrl={friend.avatar_url}
+                      size="sm"
+                    />
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium text-foreground truncate">
+                        {friend.first_name} {friend.last_name}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {format(friend.nextAnniversary, "MMM d")}
+                      </p>
+                    </div>
+                    <Badge
+                      variant="outline"
+                      className="shrink-0 bg-rose-50 text-rose-700 border-rose-200"
+                    >
+                      {friend.daysUntilAnniversary === 0
+                        ? "Today!"
+                        : friend.daysUntilAnniversary === 1
+                          ? "Tomorrow"
+                          : `${friend.daysUntilAnniversary} days`}
+                    </Badge>
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <div className="flex flex-col items-center py-6 text-center">
+                <Heart className="h-8 w-8 text-muted-foreground/40 mb-2" />
+                <p className="text-sm text-muted-foreground">
+                  No anniversaries coming up
+                </p>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
+        {/* People to Catch Up With */}
         <Card>
           <CardHeader className="pb-3">
             <div className="flex items-center gap-2">
               <Clock className="h-5 w-5 text-amber-600" />
               <CardTitle className="text-lg">
-                Friends to Catch Up With
+                People to Catch Up With
               </CardTitle>
             </div>
-            <CardDescription>Friends you haven&apos;t connected with recently</CardDescription>
+            <CardDescription>People you haven&apos;t connected with recently</CardDescription>
           </CardHeader>
           <CardContent>
             {driftingFriends.length > 0 ? (
@@ -253,7 +314,7 @@ export default async function DashboardPage() {
               <div className="flex flex-col items-center py-6 text-center">
                 <Clock className="h-8 w-8 text-muted-foreground/40 mb-2" />
                 <p className="text-sm text-muted-foreground">
-                  All caught up! No friends are drifting.
+                  All caught up! No one is drifting.
                 </p>
               </div>
             )}
@@ -318,7 +379,7 @@ export default async function DashboardPage() {
         </Card>
 
         {/* Open Threads */}
-        <Card>
+        <Card className="lg:col-span-2">
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -368,7 +429,7 @@ export default async function DashboardPage() {
               <div className="flex flex-col items-center py-6 text-center">
                 <GitBranch className="h-8 w-8 text-muted-foreground/40 mb-2" />
                 <p className="text-sm text-muted-foreground">
-                  No open threads. Track ongoing storylines with friends.
+                  No open threads. Track ongoing storylines with your people.
                 </p>
               </div>
             )}

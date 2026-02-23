@@ -81,7 +81,7 @@ export default async function CircleDetailPage({
             No members yet
           </h3>
           <p className="text-sm text-muted-foreground max-w-sm mb-4">
-            Add friends to this circle to keep them organized.
+            Add people to this circle to keep them organized.
           </p>
           <AddFriendDialog
             circleId={circle.id}

@@ -89,14 +89,14 @@ export function AddFriendDialog({
       <DialogTrigger asChild>
         <Button variant="outline" size="sm">
           <Plus className="mr-2 h-3.5 w-3.5" />
-          Add Friend
+          Add Person
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Add Friends to Circle</DialogTitle>
+          <DialogTitle>Add People to Circle</DialogTitle>
           <DialogDescription>
-            Select friends to add or remove from this circle.
+            Select people to add or remove from this circle.
           </DialogDescription>
         </DialogHeader>
 
@@ -107,7 +107,7 @@ export function AddFriendDialog({
             </div>
           ) : friends.length === 0 ? (
             <p className="text-sm text-muted-foreground text-center py-8">
-              No friends found. Add some friends first!
+              No people found. Add someone first!
             </p>
           ) : (
             friends.map((friend) => {

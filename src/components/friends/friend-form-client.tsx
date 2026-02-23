@@ -36,7 +36,7 @@ export function FriendFormClient() {
   return (
     <FriendForm
       onSubmit={handleSubmit}
-      submitLabel="Add Friend"
+      submitLabel="Add Person"
       isLoading={isLoading}
     />
   );

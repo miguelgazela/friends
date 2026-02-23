@@ -32,13 +32,13 @@ export function FriendDetailActions({ friendId }: FriendDetailActionsProps) {
     } else {
       toast({
         title: "Archived",
-        description: "Friend has been archived.",
+        description: "Person has been archived.",
       });
     }
   }
 
   async function handleDelete() {
-    if (!confirm("Are you sure you want to delete this friend? This action cannot be undone.")) {
+    if (!confirm("Are you sure you want to delete this person? This action cannot be undone.")) {
       return;
     }
     setIsDeleting(true);

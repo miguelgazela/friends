@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 
 const tabs = [
   { label: "Home", href: "/dashboard", icon: LayoutDashboard },
-  { label: "Friends", href: "/friends", icon: Users },
+  { label: "People", href: "/friends", icon: Users },
   { label: "Log", href: "/interactions/new", icon: PlusCircle, isCenter: true },
   { label: "Threads", href: "/threads", icon: GitBranch },
   { label: "More", href: "/settings", icon: MoreHorizontal },

@@ -69,6 +69,9 @@ export type Database = {
           desired_contact_frequency_days: number;
           last_interaction_at: string | null;
           archived_at: string | null;
+          relationship_type: string;
+          anniversary: string | null;
+          family_role: string | null;
           created_at: string;
           updated_at: string;
         };
@@ -93,6 +96,9 @@ export type Database = {
           desired_contact_frequency_days?: number;
           last_interaction_at?: string | null;
           archived_at?: string | null;
+          relationship_type?: string;
+          anniversary?: string | null;
+          family_role?: string | null;
           created_at?: string;
           updated_at?: string;
         };
@@ -117,6 +123,9 @@ export type Database = {
           desired_contact_frequency_days?: number;
           last_interaction_at?: string | null;
           archived_at?: string | null;
+          relationship_type?: string;
+          anniversary?: string | null;
+          family_role?: string | null;
           created_at?: string;
           updated_at?: string;
         };
@@ -524,11 +533,13 @@ export type Database = {
         | "text"
         | "social_media"
         | "activity"
+        | "date_night"
+        | "family_gathering"
         | "other";
       mood_type: "great" | "good" | "neutral" | "difficult";
       thread_status: "open" | "resolved";
       price_range: "budget" | "moderate" | "splurge";
-      reminder_type: "birthday" | "drift" | "custom";
+      reminder_type: "birthday" | "drift" | "custom" | "anniversary";
       reminder_status: "pending" | "dismissed" | "snoozed" | "acted";
     };
     CompositeTypes: {

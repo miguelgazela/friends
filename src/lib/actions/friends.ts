@@ -42,6 +42,9 @@ export async function createFriend(formData: FriendFormData) {
       food_preferences: data.food_preferences || null,
       notes: data.notes || null,
       desired_contact_frequency_days: data.desired_contact_frequency_days,
+      relationship_type: data.relationship_type,
+      anniversary: data.anniversary || null,
+      family_role: data.family_role || null,
     })
     .select()
     .single();
@@ -90,6 +93,9 @@ export async function updateFriend(id: string, formData: FriendFormData) {
       food_preferences: data.food_preferences || null,
       notes: data.notes || null,
       desired_contact_frequency_days: data.desired_contact_frequency_days,
+      relationship_type: data.relationship_type,
+      anniversary: data.anniversary || null,
+      family_role: data.family_role || null,
     })
     .eq("id", id)
     .eq("user_id", user.id);

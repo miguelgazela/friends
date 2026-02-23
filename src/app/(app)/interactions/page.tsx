@@ -14,7 +14,7 @@ export default async function InteractionsPage() {
         <div>
           <h1 className="text-2xl font-bold text-foreground">Interactions</h1>
           <p className="text-sm text-muted-foreground">
-            Your recent interactions across all friends.
+            Your recent interactions across everyone.
           </p>
         </div>
         <Button asChild className="bg-amber-600 hover:bg-amber-700 text-white">

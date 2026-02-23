@@ -5,6 +5,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {
   interactionSchema,
   interactionTypes,
+  partnerOnlyInteractionTypes,
+  familyOnlyInteractionTypes,
   moodOptions,
   type InteractionFormData,
 } from "@/lib/schemas/interaction";
@@ -28,6 +30,8 @@ import {
   Share2,
   Activity,
   MoreHorizontal,
+  Heart,
+  Home,
   Loader2,
   Plus,
   X,
@@ -44,16 +48,20 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Share2,
   Activity,
   MoreHorizontal,
+  Heart,
+  Home,
 };
 
 interface Friend {
   id: string;
   first_name: string;
   last_name: string | null;
+  relationship_type?: string;
 }
 
 interface InteractionFormProps {
   friendId?: string;
+  friendRelationshipType?: string;
   friends?: Friend[];
   onSubmit: (data: InteractionFormData) => Promise<void>;
   isLoading: boolean;
@@ -61,6 +69,7 @@ interface InteractionFormProps {
 
 export function InteractionForm({
   friendId,
+  friendRelationshipType,
   friends,
   onSubmit,
   isLoading,
@@ -93,6 +102,24 @@ export function InteractionForm({
 
   const selectedType = watch("type");
   const selectedMood = watch("mood");
+  const selectedFriendId = watch("friend_id");
+
+  // Determine the relationship type of the selected friend
+  const currentRelType =
+    friendRelationshipType ??
+    friends?.find((f) => f.id === selectedFriendId)?.relationship_type ??
+    "friend";
+
+  // Filter interaction types based on relationship
+  const filteredInteractionTypes = interactionTypes.filter((type) => {
+    if (partnerOnlyInteractionTypes.has(type.value)) {
+      return currentRelType === "partner";
+    }
+    if (familyOnlyInteractionTypes.has(type.value)) {
+      return currentRelType === "family";
+    }
+    return true;
+  });
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
@@ -105,14 +132,14 @@ export function InteractionForm({
           <CardContent>
             <div className="space-y-2">
               <Label htmlFor="friend_id">
-                Friend <span className="text-destructive">*</span>
+                Person <span className="text-destructive">*</span>
               </Label>
               <select
                 id="friend_id"
                 className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 {...register("friend_id")}
               >
-                <option value="">Select a friend...</option>
+                <option value="">Select a person...</option>
                 {friends.map((friend) => (
                   <option key={friend.id} value={friend.id}>
                     {friend.first_name}
@@ -137,7 +164,7 @@ export function InteractionForm({
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-3 gap-2">
-            {interactionTypes.map((type) => {
+            {filteredInteractionTypes.map((type) => {
               const Icon = iconMap[type.icon];
               const isSelected = selectedType === type.value;
               return (

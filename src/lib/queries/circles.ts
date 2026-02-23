@@ -24,6 +24,9 @@ export type CircleWithMembers = Circle & {
     notes: string | null;
     user_id: string;
     archived_at: string | null;
+    relationship_type: string;
+    anniversary: string | null;
+    family_role: string | null;
     created_at: string;
     updated_at: string;
   }[];

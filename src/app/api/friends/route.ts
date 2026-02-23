@@ -16,7 +16,7 @@ export async function GET() {
 
     const { data: friends, error } = await supabase
       .from("friends")
-      .select("id, first_name, last_name")
+      .select("id, first_name, last_name, relationship_type")
       .is("archived_at", null)
       .order("first_name", { ascending: true });
 

@@ -11,15 +11,18 @@ interface Friend {
   id: string;
   first_name: string;
   last_name: string | null;
+  relationship_type?: string;
 }
 
 interface InteractionFormClientProps {
   friendId?: string;
+  friendRelationshipType?: string;
   friends?: Friend[];
 }
 
 export function InteractionFormClient({
   friendId,
+  friendRelationshipType,
   friends,
 }: InteractionFormClientProps) {
   const [isLoading, setIsLoading] = useState(false);
@@ -61,6 +64,7 @@ export function InteractionFormClient({
   return (
     <InteractionForm
       friendId={friendId}
+      friendRelationshipType={friendRelationshipType}
       friends={friends}
       onSubmit={handleSubmit}
       isLoading={isLoading}

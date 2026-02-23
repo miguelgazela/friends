@@ -25,7 +25,7 @@ import { Separator } from "@/components/ui/separator";
 
 const mobileNavItems = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { label: "Friends", href: "/friends", icon: Users },
+  { label: "My People", href: "/friends", icon: Users },
   { label: "Interactions", href: "/interactions", icon: MessageCircle },
   { label: "Threads", href: "/threads", icon: GitBranch },
   { label: "Circles", href: "/circles", icon: CircleDot },
@@ -147,10 +147,10 @@ export function TopBar({ user }: TopBarProps) {
             <div className="flex items-center justify-between px-5 py-4">
               <div className="flex items-center gap-2">
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500 text-white font-bold text-sm">
-                  F
+                  MP
                 </div>
                 <span className="text-xl font-bold text-amber-700 tracking-tight">
-                  Friends
+                  My People
                 </span>
               </div>
               <Button

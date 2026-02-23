@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { formatDistanceToNow } from "date-fns";
-import { MapPin, Building2 } from "lucide-react";
+import { MapPin, Building2, Heart, Home } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { FriendAvatar } from "@/components/friends/friend-avatar";
@@ -66,8 +66,14 @@ export function FriendCard({ friend }: FriendCardProps) {
           />
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="font-semibold text-foreground truncate">
+              <h3 className="font-semibold text-foreground truncate flex items-center gap-1.5">
                 {friend.first_name} {friend.last_name}
+                {friend.relationship_type === "partner" && (
+                  <Heart className="h-3.5 w-3.5 text-rose-500 shrink-0" />
+                )}
+                {friend.relationship_type === "family" && (
+                  <Home className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                )}
               </h3>
               <Badge
                 className={`shrink-0 text-[10px] ${driftBadgeClasses[driftStatus]}`}

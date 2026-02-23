@@ -30,7 +30,7 @@ export default async function EditFriendPage({ params }: EditFriendPageProps) {
             Edit {friend.first_name} {friend.last_name}
           </h1>
           <p className="text-sm text-muted-foreground">
-            Update your friend&apos;s details.
+            Update their details.
           </p>
         </div>
       </div>

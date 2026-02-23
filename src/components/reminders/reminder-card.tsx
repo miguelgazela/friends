@@ -7,6 +7,7 @@ import {
   Cake,
   AlertTriangle,
   Bell,
+  Heart,
   X,
   Check,
   Clock,
@@ -30,7 +31,7 @@ import {
 interface ReminderCardProps {
   reminder: {
     id: string;
-    type: "birthday" | "drift" | "custom";
+    type: "birthday" | "drift" | "custom" | "anniversary";
     title: string;
     description: string | null;
     due_at: string;
@@ -46,18 +47,21 @@ interface ReminderCardProps {
 
 const typeIcons: Record<string, React.ComponentType<{ className?: string }>> = {
   birthday: Cake,
+  anniversary: Heart,
   drift: AlertTriangle,
   custom: Bell,
 };
 
 const typeBadgeClasses: Record<string, string> = {
   birthday: "bg-pink-100 text-pink-800 border-pink-200",
+  anniversary: "bg-rose-100 text-rose-800 border-rose-200",
   drift: "bg-amber-100 text-amber-800 border-amber-200",
   custom: "bg-blue-100 text-blue-800 border-blue-200",
 };
 
 const typeLabels: Record<string, string> = {
   birthday: "Birthday",
+  anniversary: "Anniversary",
   drift: "Catch up",
   custom: "Custom",
 };
@@ -103,6 +107,7 @@ export function ReminderCard({ reminder }: ReminderCardProps) {
             className={cn(
               "flex h-10 w-10 shrink-0 items-center justify-center rounded-full",
               reminder.type === "birthday" && "bg-pink-100",
+              reminder.type === "anniversary" && "bg-rose-100",
               reminder.type === "drift" && "bg-amber-100",
               reminder.type === "custom" && "bg-blue-100"
             )}
@@ -111,6 +116,7 @@ export function ReminderCard({ reminder }: ReminderCardProps) {
               className={cn(
                 "h-5 w-5",
                 reminder.type === "birthday" && "text-pink-700",
+                reminder.type === "anniversary" && "text-rose-700",
                 reminder.type === "drift" && "text-amber-700",
                 reminder.type === "custom" && "text-blue-700"
               )}

@@ -33,6 +33,9 @@ export function FriendEditClient({ friend }: FriendEditClientProps) {
     food_preferences: friend.food_preferences ?? "",
     notes: friend.notes ?? "",
     desired_contact_frequency_days: friend.desired_contact_frequency_days,
+    relationship_type: (friend.relationship_type as "friend" | "partner" | "family") ?? "friend",
+    anniversary: friend.anniversary ?? "",
+    family_role: friend.family_role ?? "",
   };
 
   async function handleSubmit(data: FriendFormData) {
@@ -48,7 +51,7 @@ export function FriendEditClient({ friend }: FriendEditClientProps) {
       } else {
         toast({
           title: "Success",
-          description: "Friend updated successfully.",
+          description: "Person updated successfully.",
         });
         router.push(`/friends/${friend.id}`);
       }

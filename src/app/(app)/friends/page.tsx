@@ -19,17 +19,17 @@ export default async function FriendsPage({ searchParams }: FriendsPageProps) {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">Your Friends</h1>
+          <h1 className="text-2xl font-bold text-foreground">My People</h1>
           <p className="text-sm text-muted-foreground mt-1">
             {friends && friends.length > 0
-              ? `${friends.length} friend${friends.length === 1 ? "" : "s"}`
+              ? `${friends.length} ${friends.length === 1 ? "person" : "people"}`
               : "Keep track of the people who matter"}
           </p>
         </div>
         <Button asChild>
           <Link href="/friends/new">
             <Plus className="mr-2 h-4 w-4" />
-            Add Friend
+            Add Person
           </Link>
         </Button>
       </div>
@@ -50,16 +50,16 @@ export default async function FriendsPage({ searchParams }: FriendsPageProps) {
             <Users className="h-8 w-8 text-amber-500" />
           </div>
           <h3 className="text-lg font-semibold text-foreground mb-1">
-            No friends yet
+            No one yet
           </h3>
           <p className="text-muted-foreground mb-4 max-w-sm">
-            Add your first friend to get started! Keep track of birthdays,
+            Add someone to get started! Keep track of birthdays,
             interests, and when you last connected.
           </p>
           <Button asChild>
             <Link href="/friends/new">
               <Plus className="mr-2 h-4 w-4" />
-              Add Your First Friend
+              Add Your First Person
             </Link>
           </Button>
         </div>

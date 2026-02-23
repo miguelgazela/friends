@@ -35,7 +35,7 @@ export function FriendSearch() {
     <div className="relative">
       <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
       <Input
-        placeholder="Search friends..."
+        placeholder="Search people..."
         value={value}
         onChange={(e) => setValue(e.target.value)}
         className="pl-9"

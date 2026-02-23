@@ -20,6 +20,11 @@ export type UpcomingBirthday = Tables<"friends"> & {
   nextBirthday: Date;
 };
 
+export type UpcomingAnniversary = Tables<"friends"> & {
+  daysUntilAnniversary: number;
+  nextAnniversary: Date;
+};
+
 export type RecentInteraction = {
   id: string;
   type: string;
@@ -48,6 +53,7 @@ export type OpenThread = {
 
 export interface DashboardData {
   upcomingBirthdays: UpcomingBirthday[];
+  upcomingAnniversaries: UpcomingAnniversary[];
   driftingFriends: DriftingFriend[];
   recentInteractions: RecentInteraction[];
   openThreads: OpenThread[];
@@ -105,6 +111,22 @@ export async function getDashboardData(): Promise<{
     .filter((f) => f.daysUntilBirthday >= 0 && f.daysUntilBirthday <= 30)
     .sort((a, b) => a.daysUntilBirthday - b.daysUntilBirthday);
 
+  // --- Upcoming Anniversaries (next 30 days, partners with anniversary) ---
+  const upcomingAnniversaries: UpcomingAnniversary[] = allFriends
+    .filter((f) => f.anniversary && f.relationship_type === "partner")
+    .map((f) => {
+      const daysUntil = computeDaysUntilBirthday(f.anniversary!);
+      const anniv = parseISO(f.anniversary!);
+      const thisYear = new Date().getFullYear();
+      let nextAnniversary = new Date(thisYear, getMonth(anniv), getDate(anniv));
+      if (nextAnniversary < new Date()) {
+        nextAnniversary = new Date(thisYear + 1, getMonth(anniv), getDate(anniv));
+      }
+      return { ...f, daysUntilAnniversary: daysUntil, nextAnniversary };
+    })
+    .filter((f) => f.daysUntilAnniversary >= 0 && f.daysUntilAnniversary <= 30)
+    .sort((a, b) => a.daysUntilAnniversary - b.daysUntilAnniversary);
+
   // --- Drifting Friends (amber or red drift) ---
   const driftingFriends: DriftingFriend[] = allFriends
     .map((f) => {
@@ -153,6 +175,7 @@ export async function getDashboardData(): Promise<{
   return {
     data: {
       upcomingBirthdays,
+      upcomingAnniversaries,
       driftingFriends,
       recentInteractions,
       openThreads,

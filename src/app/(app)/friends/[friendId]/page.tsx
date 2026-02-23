@@ -16,6 +16,7 @@ import {
   BookOpen,
   GitBranch,
   Gift,
+  Home,
 } from "lucide-react";
 import { getFriendWithInteractions } from "@/lib/queries/friends";
 import { getThreadsByFriend } from "@/lib/queries/threads";
@@ -84,7 +85,34 @@ const interactionTypeBadgeClasses: Record<string, string> = {
   text: "bg-green-100 text-green-800",
   social_media: "bg-pink-100 text-pink-800",
   activity: "bg-teal-100 text-teal-800",
+  date_night: "bg-rose-100 text-rose-800",
+  family_gathering: "bg-sky-100 text-sky-800",
   other: "bg-gray-100 text-gray-800",
+};
+
+const relationshipBadgeClasses: Record<string, string> = {
+  friend: "bg-amber-100 text-amber-800 border-amber-200",
+  partner: "bg-rose-100 text-rose-800 border-rose-200",
+  family: "bg-sky-100 text-sky-800 border-sky-200",
+};
+
+const relationshipLabels: Record<string, string> = {
+  friend: "Friend",
+  partner: "Partner",
+  family: "Family",
+};
+
+const familyRoleLabels: Record<string, string> = {
+  parent: "Parent",
+  sibling: "Sibling",
+  child: "Child",
+  cousin: "Cousin",
+  grandparent: "Grandparent",
+  grandchild: "Grandchild",
+  aunt_uncle: "Aunt/Uncle",
+  niece_nephew: "Niece/Nephew",
+  in_law: "In-Law",
+  other: "Other",
 };
 
 export default async function FriendDetailPage({
@@ -113,7 +141,7 @@ export default async function FriendDetailPage({
       <Button variant="ghost" size="sm" asChild>
         <Link href="/friends">
           <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to Friends
+          Back to My People
         </Link>
       </Button>
 
@@ -132,6 +160,11 @@ export default async function FriendDetailPage({
               <h1 className="text-2xl font-bold text-foreground">
                 {friend.first_name} {friend.last_name}
               </h1>
+              <Badge className={relationshipBadgeClasses[friend.relationship_type] ?? relationshipBadgeClasses.friend}>
+                {friend.relationship_type === "partner" && <Heart className="h-3 w-3 mr-1" />}
+                {friend.relationship_type === "family" && <Home className="h-3 w-3 mr-1" />}
+                {relationshipLabels[friend.relationship_type] ?? "Friend"}
+              </Badge>
               <Badge className={driftBadgeClasses[driftStatus]}>
                 {driftLabels[driftStatus]}
               </Badge>
@@ -251,7 +284,29 @@ export default async function FriendDetailPage({
                   </div>
                 </div>
               )}
-              {friend.how_we_met && (
+              {friend.relationship_type === "partner" && friend.anniversary && (
+                <div className="flex items-start gap-2">
+                  <Heart className="h-4 w-4 text-rose-500 mt-0.5" />
+                  <div>
+                    <p className="text-sm font-medium">Anniversary</p>
+                    <p className="text-sm text-muted-foreground">
+                      {format(new Date(friend.anniversary + "T00:00:00"), "MMMM d, yyyy")}
+                    </p>
+                  </div>
+                </div>
+              )}
+              {friend.relationship_type === "family" && friend.family_role && (
+                <div className="flex items-start gap-2">
+                  <Home className="h-4 w-4 text-blue-500 mt-0.5" />
+                  <div>
+                    <p className="text-sm font-medium">Family Role</p>
+                    <p className="text-sm text-muted-foreground">
+                      {familyRoleLabels[friend.family_role] ?? friend.family_role}
+                    </p>
+                  </div>
+                </div>
+              )}
+              {friend.relationship_type !== "family" && friend.how_we_met && (
                 <div className="flex items-start gap-2">
                   <Users className="h-4 w-4 text-muted-foreground mt-0.5" />
                   <div>
@@ -262,7 +317,7 @@ export default async function FriendDetailPage({
                   </div>
                 </div>
               )}
-              {friend.family_details && (
+              {friend.relationship_type !== "family" && friend.family_details && (
                 <div className="flex items-start gap-2">
                   <Heart className="h-4 w-4 text-muted-foreground mt-0.5" />
                   <div>
@@ -308,8 +363,10 @@ export default async function FriendDetailPage({
                 </div>
               )}
               {!friend.birthday &&
-                !friend.how_we_met &&
-                !friend.family_details &&
+                !friend.anniversary &&
+                !friend.family_role &&
+                !(friend.relationship_type !== "family" && friend.how_we_met) &&
+                !(friend.relationship_type !== "family" && friend.family_details) &&
                 (!friend.interests || friend.interests.length === 0) &&
                 !friend.food_preferences &&
                 !friend.notes && (

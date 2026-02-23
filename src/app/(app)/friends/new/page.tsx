@@ -13,7 +13,7 @@ export default function NewFriendPage() {
           </Link>
         </Button>
         <div>
-          <h1 className="text-2xl font-bold text-foreground">Add a Friend</h1>
+          <h1 className="text-2xl font-bold text-foreground">Add Someone</h1>
           <p className="text-sm text-muted-foreground">
             Fill in what you know — you can always add more later.
           </p>

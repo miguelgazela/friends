@@ -39,7 +39,7 @@ export default async function NewInteractionPage({
         </div>
       </div>
 
-      <InteractionFormClient friendId={friendId} />
+      <InteractionFormClient friendId={friendId} friendRelationshipType={friend.relationship_type} />
     </div>
   );
 }

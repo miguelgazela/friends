@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(npx create-next-app@14:*)",
+      "Bash(git init:*)",
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npx next build:*)",
+      "Bash(ls:*)",
+      "Bash(npx next lint:*)",
+      "Bash(./node_modules/typescript/bin/tsc:*)",
+      "Bash(npm run build:*)",
+      "Bash(curl -s \"https://nsatnbeayrfaynqjouef.supabase.co/rest/v1/\" -H \"apikey: sb_publishable_SuDxj-rjvllWA4TXkFZKnA_mS5bVOjq\")",
+      "Bash(curl:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git remote add:*)",
+      "Bash(git push:*)",
+      "Bash(git remote set-url:*)",
+      "Bash(find:*)"
+    ]
+  }
+}

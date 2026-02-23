@@ -12,6 +12,8 @@ import {
   Share2,
   Activity,
   MoreHorizontal,
+  Heart,
+  Home,
   HandshakeIcon,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -28,6 +30,8 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   text: MessageSquare,
   social_media: Share2,
   activity: Activity,
+  date_night: Heart,
+  family_gathering: Home,
   other: MoreHorizontal,
 };
 
@@ -40,6 +44,8 @@ const typeLabels: Record<string, string> = {
   text: "Text",
   social_media: "Social Media",
   activity: "Activity",
+  date_night: "Date Night",
+  family_gathering: "Family Gathering",
   other: "Other",
 };
 
@@ -52,6 +58,8 @@ const typeBadgeClasses: Record<string, string> = {
   text: "bg-green-100 text-green-800",
   social_media: "bg-pink-100 text-pink-800",
   activity: "bg-teal-100 text-teal-800",
+  date_night: "bg-rose-100 text-rose-800",
+  family_gathering: "bg-sky-100 text-sky-800",
   other: "bg-gray-100 text-gray-800",
 };
 

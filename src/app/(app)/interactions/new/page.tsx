@@ -11,6 +11,7 @@ export default async function NewGlobalInteractionPage() {
     id: f.id,
     first_name: f.first_name,
     last_name: f.last_name,
+    relationship_type: f.relationship_type,
   }));
 
   return (
@@ -26,7 +27,7 @@ export default async function NewGlobalInteractionPage() {
             Log an Interaction
           </h1>
           <p className="text-sm text-muted-foreground">
-            Pick a friend and quickly log what happened.
+            Pick a person and quickly log what happened.
           </p>
         </div>
       </div>

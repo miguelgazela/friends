@@ -37,7 +37,7 @@ export default async function OpenThreadsPage() {
       <div>
         <h1 className="text-2xl font-bold text-foreground">Open Threads</h1>
         <p className="text-sm text-muted-foreground">
-          Ongoing storylines across all your friends.
+          Ongoing storylines across everyone.
         </p>
       </div>
 
